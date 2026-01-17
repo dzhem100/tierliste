@@ -1,0 +1,18 @@
+fetch("results.json")
+  .then(res => res.json())
+  .then(data => {
+    const tiers = {};
+    data.forEach(p => {
+      if (!tiers[p.earned]) tiers[p.earned] = [];
+      tiers[p.earned].push(p.username);
+    });
+
+    const container = document.getElementById("tiers");
+
+    for (const tier in tiers) {
+      const div = document.createElement("div");
+      div.className = "tier " + tier;
+      div.innerHTML = `<h2>${tier} Tier</h2>${tiers[tier].join("<br>")}`;
+      container.appendChild(div);
+    }
+  });
